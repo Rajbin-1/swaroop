@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const Analytics = () => null
-
 export const metadata: Metadata = {
-  title: 'Swaroop | Find your Swaroop',
-  description: 'A personal skincare companion made for Nepal. Join the early access list for thoughtful routines shaped around your skin, local weather and budget.',
-  generator: 'v0.app',
+  title: 'Swaroop | Skincare rooted in your climate',
+  description:
+    'A personal skincare companion made for Nepal shaped around your skin, local weather, and NPR budget',
   icons: {
     icon: [
       {
@@ -28,7 +26,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#F4FAF7',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({
@@ -38,10 +36,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+        />
+      </head>
+      <body className="antialiased">{children}</body>
     </html>
   )
 }
