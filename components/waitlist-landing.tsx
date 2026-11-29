@@ -1,12 +1,72 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Check, Copy, Droplets, Camera, Leaf, LockKeyhole, ScanFace, Share2, ShieldCheck, Sparkles, Sun, Wind } from 'lucide-react'
 import { SwaroopLogo } from '@/components/swaroop-logo'
 import { getSupabase } from '@/lib/supabase'
 
 type SkinType = 'Oily' | 'Dry' | 'Combination' | 'Sensitive'
 const skinTypes: SkinType[] = ['Oily', 'Dry', 'Combination', 'Sensitive']
+
+function JourneySection() {
+  useEffect(() => {
+    const section = document.querySelector<HTMLElement>('.journey-section')
+    if (!section) return
+
+    const targets = Array.from(section.querySelectorAll<HTMLElement>('[data-reveal]'))
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-visible'))
+      return
+    }
+
+    section.classList.add('is-ready')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        if (entry.target.classList.contains('journey-step')) section.classList.add('has-progress')
+        observer.unobserve(entry.target)
+      })
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 })
+
+    targets.forEach((target) => observer.observe(target))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <section className="journey-section" aria-labelledby="journey-title">
+      <div className="journey-heading" data-reveal>
+        <p className="section-kicker">A MORE GROUNDED ROUTINE</p>
+        <h2 id="journey-title">A routine rooted in your real life.</h2>
+        <p>Swaroop brings local conditions and everyday care together, one thoughtful step at a time.</p>
+      </div>
+      <ol className="journey-steps">
+        <li className="journey-step" data-reveal>
+          <span className="journey-step-icon"><Sun size={19} aria-hidden="true" /></span>
+          <span className="journey-step-label">01 · YOUR SURROUNDINGS</span>
+          <h3>Start with your day</h3>
+          <p>UV, dust and humidity give your skin a little more context.</p>
+        </li>
+        <li className="journey-step" data-reveal>
+          <span className="journey-step-icon"><Droplets size={19} aria-hidden="true" /></span>
+          <span className="journey-step-label">02 · YOUR SKIN</span>
+          <h3>Make it personal</h3>
+          <p>Begin with your skin type and what feels right for you.</p>
+        </li>
+        <li className="journey-step" data-reveal>
+          <span className="journey-step-icon"><Leaf size={19} aria-hidden="true" /></span>
+          <span className="journey-step-label">03 · YOUR ROUTINE</span>
+          <h3>Keep it practical</h3>
+          <p>Keep track of products and plan around your NPR budget.</p>
+        </li>
+      </ol>
+      <div className="journey-bridge" data-reveal>
+        <p>Small steps, made for where you are.</p>
+        <a href="#signup" className="journey-cta">Join the waitlist <ArrowRight size={16} /></a>
+      </div>
+    </section>
+  )
+}
 
 function SuccessCard({ spot, duplicate, onReset }: { spot: number; duplicate: boolean; onReset: () => void }) {
   const [copied, setCopied] = useState(false)
@@ -82,6 +142,8 @@ export function WaitlistLanding({ initialCount }: { initialCount: number | null 
         <div className="hero-side-label">CARE THAT FITS YOUR WORLD</div>
       </div>
     </section>
+
+    <JourneySection />
 
     <section className="signup-section" id="signup">
       <div className="section-intro"><p className="section-kicker">A LITTLE MORE YOU</p><h2>Find your <span>Swaroop.</span></h2><p>Join the early list for skin-first routines made for real life in Nepal.</p></div>
