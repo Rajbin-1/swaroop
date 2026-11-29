@@ -72,26 +72,43 @@ export function WaitlistLanding({ initialCount }: { initialCount: number | null 
   const [count, setCount] = useState(initialCount)
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const updateRootProgress = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
+        const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
+        document.documentElement.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, progress))))
+      })
+    }
+    updateRootProgress()
+    window.addEventListener('scroll', updateRootProgress, { passive: true })
+    window.addEventListener('resize', updateRootProgress)
 
     const shell = document.querySelector<HTMLElement>('.site-shell')
     const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
-    if (!shell || !targets.length) return
+    let observer: IntersectionObserver | null = null
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && shell && targets.length) {
+      shell.classList.add('reveal-ready')
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-visible')
+          if (entry.target.classList.contains('journey-step')) {
+            entry.target.closest('.journey-section')?.classList.add('has-progress')
+          }
+          observer?.unobserve(entry.target)
+        })
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
+      targets.forEach((target) => observer?.observe(target))
+    }
 
-    shell.classList.add('reveal-ready')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        entry.target.classList.add('is-visible')
-        if (entry.target.classList.contains('journey-step')) {
-          entry.target.closest('.journey-section')?.classList.add('has-progress')
-        }
-        observer.unobserve(entry.target)
-      })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
-
-    targets.forEach((target) => observer.observe(target))
-    return () => observer.disconnect()
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('scroll', updateRootProgress)
+      window.removeEventListener('resize', updateRootProgress)
+      cancelAnimationFrame(frame)
+    }
   }, [])
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -120,6 +137,13 @@ export function WaitlistLanding({ initialCount }: { initialCount: number | null 
 
   return <main id="top" className="site-shell">
     <header className="topbar"><SwaroopLogo /><div className="topbar-actions"><a href="#signup" className="count-pill"><span className="live-dot" />{count === null ? 'Early access is open' : <><strong>{count.toLocaleString()}</strong> on the list</>}</a><a href="#signup" className="topbar-cta">Join the waitlist <ArrowRight size={15} /></a></div></header>
+    <div className="scroll-root" aria-hidden="true">
+      <svg viewBox="0 0 28 240" preserveAspectRatio="none">
+        <path className="root-track" d="M14 0 C14 34 5 52 14 81 C24 111 5 131 14 159 C23 189 14 213 14 240" />
+        <path className="root-fill" pathLength="1" d="M14 0 C14 34 5 52 14 81 C24 111 5 131 14 159 C23 189 14 213 14 240" />
+        <path className="root-branch" d="M14 63 C8 57 5 52 3 45 M14 126 C20 120 23 115 25 108 M14 190 C8 184 5 179 3 172" />
+      </svg>
+    </div>
     <section className="hero-wrap">
       <div className="hero-copy" data-reveal>
         <p className="hero-kicker"><span /> YOUR SKIN, IN ITS ELEMENT</p>
