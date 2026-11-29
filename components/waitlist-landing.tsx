@@ -1,39 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Droplets, Camera, Leaf, LockKeyhole, ScanFace, Share2, ShieldCheck, Sparkles, Sun, Wind } from 'lucide-react'
+import { ArrowRight, Check, Copy, Droplets, Camera, Leaf, LockKeyhole, ScanFace, Share2, ShieldCheck, Sparkles, Sun, Wind } from 'lucide-react'
 import { SwaroopLogo } from '@/components/swaroop-logo'
 import { getSupabase } from '@/lib/supabase'
 
 type SkinType = 'Oily' | 'Dry' | 'Combination' | 'Sensitive'
-type Slide = { eyebrow: string; title: string; body: string; icon: typeof Sun; detail: string; accent: string }
-
 const skinTypes: SkinType[] = ['Oily', 'Dry', 'Combination', 'Sensitive']
-const slides: Slide[] = [
-  { eyebrow: 'Made for your forecast', title: 'Your routine, in sync with the sky.', body: 'UV index, Kathmandu dust and the day’s weather shape a routine that makes sense for right now.', icon: Sun, detail: 'UV 7 · Dusty afternoon', accent: 'sunny' },
-  { eyebrow: 'Skincare, without guesswork', title: 'A smarter routine for your budget.', body: 'Build a wardrobe with local and regional finds, track what you own and keep every step within your NPR budget.', icon: Droplets, detail: 'Your skin. Your spend.', accent: 'budget' },
-  { eyebrow: 'A closer look, thoughtfully', title: 'Four angles. A little more insight.', body: 'A guided four-angle skin check helps you notice changes over time, with your privacy always in mind.', icon: ScanFace, detail: 'Front · Left · Right · Close-up', accent: 'scan' },
-]
-
-function FeaturePreview({ index, setIndex }: { index: number; setIndex: (value: number) => void }) {
-  const slide = slides[index]
-  const Icon = slide.icon
-  return (
-    <section className="preview-card" aria-label="Swaroop feature preview">
-      <div className={`preview-art preview-art-${slide.accent}`} aria-hidden="true">
-        <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-        <div className="weather-tile"><Icon size={20} /><span>{slide.detail}</span></div>
-        <div className="art-leaf"><Leaf size={82} strokeWidth={1.1} /></div>
-        <div className="art-caption">SWAROOP / 01</div>
-      </div>
-      <div className="preview-copy">
-        <div className="preview-topline"><span>{slide.eyebrow}</span><div className="slide-controls"><button aria-label="Previous feature" onClick={() => setIndex((index + slides.length - 1) % slides.length)}><ChevronLeft size={17} /></button><span>0{index + 1}<i> / 03</i></span><button aria-label="Next feature" onClick={() => setIndex((index + 1) % slides.length)}><ChevronRight size={17} /></button></div></div>
-        <h2>{slide.title}</h2><p>{slide.body}</p>
-        <div className="slide-progress" aria-hidden="true"><span style={{ transform: `translateX(${index * 100}%)` }} /></div>
-      </div>
-    </section>
-  )
-}
 
 function SuccessCard({ spot, duplicate, onReset }: { spot: number; duplicate: boolean; onReset: () => void }) {
   const [copied, setCopied] = useState(false)
@@ -57,7 +30,6 @@ function SuccessCard({ spot, duplicate, onReset }: { spot: number; duplicate: bo
 
 export function WaitlistLanding({ initialCount }: { initialCount: number | null }) {
   const [skin, setSkin] = useState<SkinType>('Combination')
-  const [slide, setSlide] = useState(0)
   const [result, setResult] = useState<{ spot: number; duplicate: boolean } | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -132,7 +104,6 @@ export function WaitlistLanding({ initialCount }: { initialCount: number | null 
       <article className="feature-card"><span className="feature-icon sand"><ScanFace size={20} /></span><h3>A closer look at you</h3><p>A gentle four-angle skin check makes it easier to notice what’s changing.</p><div className="feature-meta"><ShieldCheck size={14} /> PRIVATE BY DESIGN</div></article>
     </div></section>
 
-    <section className="preview-section"><div className="preview-heading"><div><p className="section-kicker">A SNEAK PEEK</p><h2>A daily ritual, <span>reimagined.</span></h2></div><p>Little ways Swaroop meets you where you are.</p></div><FeaturePreview index={slide} setIndex={setSlide} /></section>
     <footer className="footer"><div className="footer-brand"><SwaroopLogo compact /><span>Thoughtfully, for your skin.</span></div><p>© 2026 Swaroop. Made with care in Nepal.</p><a href="#signup">Your skin, your story <ArrowRight size={14} /></a></footer>
   </main>
 }
