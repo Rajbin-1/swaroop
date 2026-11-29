@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Swaroop — Find your Swaroop',
-  description: 'Nepal’s weather-aware skincare companion. Join the early access waitlist for thoughtful routines tailored to your skin, local weather and budget.',
+  title: 'Swaroop | Find your Swaroop',
+  description: 'A personal skincare companion made for Nepal. Join the early access list for thoughtful routines shaped around your skin, local weather and budget.',
   generator: 'v0.app',
   icons: {
     icon: [
