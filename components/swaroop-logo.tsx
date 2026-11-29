@@ -16,8 +16,8 @@ export function SwaroopLogo({ compact = false }: { compact?: boolean }) {
         referrerPolicy="no-referrer"
         className={
           compact
-            ? 'h-12 w-auto object-contain mix-blend-multiply'
-            : 'h-16 md:h-[72px] w-auto object-contain mix-blend-multiply'
+            ? 'h-9 w-auto object-contain mix-blend-multiply'
+            : 'h-11 md:h-12 w-auto object-contain mix-blend-multiply'
         }
       />
     </a>
