@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowDown, ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Droplets, Camera, Leaf, LockKeyhole, ScanFace, Share2, ShieldCheck, Sparkles, Sun, Wind } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Droplets, Camera, Leaf, LockKeyhole, ScanFace, Share2, ShieldCheck, Sparkles, Sun, Wind } from 'lucide-react'
 import { SwaroopLogo } from '@/components/swaroop-logo'
 import { getSupabase } from '@/lib/supabase'
 
@@ -88,22 +88,26 @@ export function WaitlistLanding({ initialCount }: { initialCount: number | null 
   }
 
   return <main id="top" className="site-shell">
-    <header className="topbar"><SwaroopLogo /><a href="#signup" className="count-pill"><span className="live-dot" />{count === null ? 'Early access is open' : <><strong>{count.toLocaleString()}</strong> on the list</>}</a></header>
+    <header className="topbar"><SwaroopLogo /><div className="topbar-actions"><a href="#signup" className="count-pill"><span className="live-dot" />{count === null ? 'Early access is open' : <><strong>{count.toLocaleString()}</strong> on the list</>}</a><a href="#signup" className="topbar-cta">Join the waitlist <ArrowRight size={15} /></a></div></header>
     <section className="hero-wrap">
       <div className="hero-copy">
         <div className="hero-mark-wrap"><SwaroopLogo compact /><span className="mark-spark"><Sparkles size={14} /></span></div>
         <p className="hero-kicker"><span /> YOUR SKIN, IN ITS ELEMENT</p>
         <h1>Skincare that<br /><span>gets your</span> <em>world.</em></h1>
         <p className="hero-description">Nepal’s weather changes. Your skin does too. Meet your thoughtful, everyday guide to feeling good in your skin.</p>
-        <a className="text-link" href="#signup">Find your Swaroop <ArrowDown size={16} /></a>
+        <a className="hero-cta" href="#signup">Join the early access list <ArrowRight size={17} /></a>
         <div className="hero-note"><span className="note-icon"><ShieldCheck size={16} /></span><span>Made for Nepal.<br /><strong>Made to feel like you.</strong></span></div>
       </div>
-      <div className="hero-visual" aria-hidden="true">
-        <div className="hero-stamp">SKIN CARE<br />WITH A SENSE<br />OF PLACE <span>NEPAL · 2026</span></div>
-        <div className="sun-disc" />
-        <svg className="hero-flower" viewBox="0 0 480 520" fill="none"><path className="draw-path" d="M241 450C183 398 97 373 97 286c0-48 39-77 82-46 9-77 38-135 62-174 24 39 53 97 62 174 43-31 82-2 82 46 0 87-86 112-144 164Z" fill="#0A683B"/><path d="M241 131c-14 63-48 92-48 145 0 28 16 52 42 67-11-52-3-95 25-129 28 34 36 77 25 129 26-15 42-39 42-67 0-53-34-82-48-145Z" fill="#F4FAF7"/><path d="M95 275c5 76 45 119 123 124-52-29-80-72-85-132 57 14 95 45 114 94 7-86-52-132-152-86ZM387 275c-5 76-45 119-123 124 52-29 80-72 85-132-57 14-95 45-114 94-7-86 52-132 152-86Z" fill="#0E8A4E"/><path d="M241 452v41m0-20-53-36m53 51 56-39m-92 27-31 30m90-17 29 20m-4-45 41 24" stroke="#0A683B" strokeWidth="6" strokeLinecap="round" className="root-lines"/><path d="M144 307c22 42 57 67 101 77m91-77c-22 42-57 67-101 77" stroke="#881337" strokeWidth="8" strokeLinecap="round"/></svg>
-        <div className="weather-tag"><span className="weather-sun"><Sun size={18} /></span><span><small>IN TUNE WITH</small><strong>your weather</strong></span><span className="weather-temp">28°</span></div>
-        <div className="hero-side-label">AN EVERYDAY RITUAL, REIMAGINED</div>
+      <div className="hero-visual" aria-label="A sample Swaroop weather-aware routine preview">
+        <div className="hero-stamp">SKINCARE, GROUNDED IN YOUR DAY <span>A SAMPLE DAILY CHECK</span></div>
+        <div className="hero-preview-panel">
+          <div className="daily-check-heading"><span className="daily-check-icon"><Sun size={18} /></span><span><small>YOUR DAY, THOUGHTFULLY</small><strong>Weather-aware care</strong></span><span className="sample-badge">SAMPLE</span></div>
+          <p className="daily-check-location">KATHMANDU VALLEY <span>LOCAL CONDITIONS</span></p>
+          <div className="weather-metrics"><div><Sun size={16} /><span><small>UV INDEX</small><strong>7 <i>High</i></strong></span></div><div><Wind size={16} /><span><small>DUST</small><strong>Moderate</strong></span></div><div><Droplets size={16} /><span><small>HUMIDITY</small><strong>62%</strong></span></div></div>
+          <div className="routine-note"><span className="routine-leaf"><Leaf size={17} /></span><span><small>A GENTLE REMINDER</small><strong>Finish your morning routine with SPF 50.</strong></span><ArrowRight size={16} /></div>
+          <p className="sample-disclaimer">An example of how Swaroop adapts to local conditions.</p>
+        </div>
+        <div className="hero-side-label">CARE THAT FITS YOUR WORLD</div>
       </div>
     </section>
 
